@@ -52,10 +52,11 @@
             </div>
             
             <button type="submit">Зарегистрироваться</button>
-        </form>
-    </div>
+    
 	    <div style="text-align: center; margin-top: 20px;">
         <a href="calculator.php" style="color: #ffffff;">Перейти к калькулятору</a>
     </div>
+	</form>
+	</div>
 </body>
 </html>
