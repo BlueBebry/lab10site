@@ -40,6 +40,16 @@
         }
         echo "Проверка world.txt: " . (file_exists("folder/world.txt") ? "Существует" : "Не существует") . "<br>";
         echo "Проверка mir.txt: " . (file_exists("folder/mir.txt") ? "Существует" : "Не существует") . "<br>";
+
+        if (!file_exists("test")) {
+            mkdir("test", 0775);
+        }
+        if (file_exists("test")) {
+            rename("test", "www");
+        }
+        if (file_exists("www")) {
+            rmdir("www");
+        }
     ?>
 </body>
 </html>
