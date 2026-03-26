@@ -22,6 +22,17 @@
         }
         rename("mir.txt", "folder/mir.txt");
         copy("folder/mir.txt", "folder/world.txt");
+        $filename = "folder/world.txt";
+        if (file_exists($filename)) {
+            $sizeInBytes = filesize($filename);
+            $sizeInMb = $sizeInBytes / (1024 * 1024);
+            $sizeInGb = $sizeInMb / 1024;
+
+            echo "Размер файла $filename:<br/>";
+            echo "В байтах: $sizeInBytes<br/>";
+            echo "В мегабайтах: " . round($sizeInMb, 6) . "<br/>";
+            echo "В гигабайтах: " . round($sizeInGb, 10) . "<br/>";
+        }
     ?>
 </body>
 </html>
