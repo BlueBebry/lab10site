@@ -21,6 +21,7 @@
             mkdir("folder", 0775); 
         }
         rename("mir.txt", "folder/mir.txt");
+        copy("folder/mir.txt", "folder/world.txt");
     ?>
 </body>
 </html>
