@@ -33,6 +33,13 @@
             echo "В мегабайтах: " . round($sizeInMb, 6) . "<br/>";
             echo "В гигабайтах: " . round($sizeInGb, 10) . "<br/>";
         }
+        $fileToDelete = "folder/world.txt";
+        if (file_exists($fileToDelete)) {
+            unlink($fileToDelete);
+            echo "Файл $fileToDelete успешно удален.<br>";
+        }
+        echo "Проверка world.txt: " . (file_exists("folder/world.txt") ? "Существует" : "Не существует") . "<br>";
+        echo "Проверка mir.txt: " . (file_exists("folder/mir.txt") ? "Существует" : "Не существует") . "<br>";
     ?>
 </body>
 </html>
