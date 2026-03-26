@@ -50,6 +50,25 @@
         if (file_exists("www")) {
             rmdir("www");
         }
+        $dirs = ['images', 'documents', 'scripts'];
+        if (!file_exists("test")) mkdir("test", 0775);
+
+        foreach ($dirs as $dirName) {
+            $path = "test/" . $dirName;
+            if (!file_exists($path)) {
+                mkdir($path, 0775);
+                echo "Создана папка: $path <br>";
+            }
+        }
+        echo "Список JPG файлов:<br>";
+        $jpgFiles = glob("*.jpg");
+        if ($jpgFiles) {
+            foreach ($jpgFiles as $filename) {
+                echo $filename . "<br>";
+            }
+        } else {
+            echo "JPG файлы не найдены.<br>";
+        }
     ?>
 </body>
 </html>
