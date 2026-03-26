@@ -17,6 +17,10 @@
         }
         fclose($file);
         rename("test.txt", "mir.txt"); 
+        if (!file_exists("folder")) {
+            mkdir("folder", 0775); 
+        }
+        rename("mir.txt", "folder/mir.txt");
     ?>
 </body>
 </html>
