@@ -16,6 +16,7 @@
             echo "Содержимое файла: " . $str . "<br>";
         }
         fclose($file);
+        rename("test.txt", "mir.txt"); 
     ?>
 </body>
 </html>
