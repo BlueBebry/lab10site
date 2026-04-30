@@ -2,7 +2,7 @@
 class Worker
 {
     public string $name;
-    public int $age;
+    private int $age;
     public float $salary;
 
     public function getName(): string
@@ -10,29 +10,44 @@ class Worker
         return $this->name;
     }
 
-    public function getAge(): int
-    {
-        return $this->age;
-    }
-
     public function getSalary(): float
     {
         return $this->salary;
+    }
+
+    public function setAge(int $age): void
+    {
+        if ($this->checkAge($age)) {
+            $this->age = $age;
+        } else {
+            echo "Вам работать в нашей компании еще рано<br>";
+        }
+    }
+
+    private function checkAge(int $age): bool
+    {
+        return $age >= 18;
     }
 }
 
 $worker1 = new Worker();
 $worker1->name = "Иван";
-$worker1->age = 25;
 $worker1->salary = 50000;
+$worker1->setAge(25);
 
 $worker2 = new Worker();
 $worker2->name = "Мария";
-$worker2->age = 30;
 $worker2->salary = 60000;
+$worker2->setAge(30);
 
-echo "Сумма зарплат: " . ($worker1->salary + $worker2->salary) . "<br>";
-echo "Сумма возрастов: " . ($worker1->age + $worker2->age) . "<br>";
+$worker3 = new Worker();
+$worker3->name = "Петя";
+$worker3->salary = 30000;
+$worker3->setAge(15); // слишком молодой
+
 echo "Имя 1: " . $worker1->getName() . "<br>";
-echo "Имя 2: " . $worker2->getName() . "<br>";
 echo "Зарплата 1: " . $worker1->getSalary() . "<br>";
+echo "Имя 2: " . $worker2->getName() . "<br>";
+echo "Зарплата 2: " . $worker2->getSalary() . "<br>";
+echo "Сумма зарплат: " . ($worker1->getSalary() + $worker2->getSalary()) . "<br>";
+
